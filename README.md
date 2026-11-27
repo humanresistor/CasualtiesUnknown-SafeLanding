@@ -115,26 +115,28 @@ Together 算出落点（保留横向位 / 贴人 / 兜底，照它的来）
 
 只改返回的 `Vector2`，不自己传送、不自己发包。
 
-## 安装 / 构建
+## 安装
 
-1. 游戏根目录装 BepInEx 5.4.23.5 x64
+1. 游戏根目录装 **BepInEx 5.4.23.5 x64**（装完能看到 `winhttp.dll` 和 `BepInEx` 文件夹）
 2. 把 `SafeLanding.dll` 放进 `BepInEx/plugins/`
-3. 从 Steam 启动游戏；更新 DLL 前先退出游戏
+3. 从 **Steam** 启动游戏
 
-构建（需要 .NET SDK，本机 8.0.400 验证）：
+更新 DLL 前请先退出游戏，否则文件被占用会复制失败。
+
+## 构建（改代码才需要）
+
+需要 .NET SDK（本机用 8.0.400 验证）：
 
 ```
 dotnet build SafeLanding.csproj -c Release
-# 产物 bin/Release/netstandard2.1/SafeLanding.dll
+# 产物：bin/Release/netstandard2.1/SafeLanding.dll
 ```
 
-目标框架必须 **netstandard2.1**，引用游戏 `Managed` 下的 `Assembly-CSharp.dll`、`UnityEngine.dll`、
-`UnityEngine.CoreModule.dll`、`UnityEngine.Physics2DModule.dll`，以及 `BepInEx/core` 的
-`BepInEx.dll`、`0Harmony.dll`。
+目标框架必须 **netstandard2.1**。引用的都是游戏自带程序集：`CasualtiesUnknown_Data/Managed` 下的
+`Assembly-CSharp.dll`、`UnityEngine.dll`、`UnityEngine.CoreModule.dll`、`UnityEngine.Physics2DModule.dll`，
+以及 `BepInEx/core` 的 `BepInEx.dll`、`0Harmony.dll`。
 
 ## 开发者问题参考（Dev notes）
-
-以下都是做这个插件时真实踩到的坑。
 
 ### 1. 玩家落点是在陷阱生成**之前**决定的
 
@@ -163,10 +165,6 @@ Together 的落点流程是：服务端 `LateSpawnLocation` 算位置 → `SetBo
 客户端自己改位置会被同步拉回，所以联机逻辑必须挂在服务端的落点函数上，
 且客户端直接让位。
 
-### 6. 合并后再对齐版本号 / 别用 git push 依赖网络
-
-仓库文件是逐个通过 GitHub Contents API 推的（当时 `github.com:443` 不稳），
-本地 git 历史反而落后。后来直连恢复才补 `fetch + reset --hard`。
 
 ## English
 
@@ -212,14 +210,17 @@ is likewise untested.
 
 See the table above (`General` / `Space` / `Threats` / `Multiplayer` / `Testing` sections).
 
-### Install / build
+### Install
 
 Install BepInEx 5.4.23.5 x64, drop `SafeLanding.dll` into `BepInEx/plugins/`, launch through Steam.
-Build with `dotnet build SafeLanding.csproj -c Release` (target framework must be **netstandard2.1**).
+
+### Build (only if you change the code)
+
+`dotnet build SafeLanding.csproj -c Release` (target framework must be **netstandard2.1**).
 
 ### Dev notes
 
-Ten real pitfalls are documented in Chinese above; the four most important:
+Five real pitfalls are documented in Chinese above; the four most important:
 
 - The landing point is decided **before** traps/entities are spawned, so threat checks must be deferred.
 - Per-column scanning can land dozens of blocks above/below the original spot (caused a "sudden heavy
