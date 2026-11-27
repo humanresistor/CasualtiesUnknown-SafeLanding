@@ -60,7 +60,7 @@ namespace LayerGuard
                 bool fallback = Mathf.Abs(__result.y - (w.height - 3)) < 0.2f;
 
                 if (Plugin.CfgVerbose.Value)
-                    Plugin.Log.LogInfo($"[MP] 落点请求 x={x:0.0} 玩家={b.transform.name} Together给出=({__result.x:0.0},{__result.y:0.0}) 兜底分支={fallback} depth={depth}");
+                    if (Plugin.CfgVerbose.Value) Plugin.Log.LogInfo($"[MP] 落点请求 x={x:0.0} 玩家={b.transform.name} Together给出=({__result.x:0.0},{__result.y:0.0}) 兜底分支={fallback} depth={depth}");
 
                 // 第 0/10/11 层不动（地表/上升层/结局）
                 if (depth == 0 || depth >= 10) return;
@@ -77,7 +77,7 @@ namespace LayerGuard
 
                 if (Vector2.Distance(adjusted, __result) > 0.05f)
                 {
-                    Plugin.Log.LogInfo($"[MP] 落点调整 ({__result.x:0.0},{__result.y:0.0}) → ({adjusted.x:0.0},{adjusted.y:0.0})");
+                    if (Plugin.CfgVerbose.Value) Plugin.Log.LogInfo($"[MP] 落点调整 ({__result.x:0.0},{__result.y:0.0}) → ({adjusted.x:0.0},{adjusted.y:0.0})");
                 }
                 __result = adjusted;
             }
