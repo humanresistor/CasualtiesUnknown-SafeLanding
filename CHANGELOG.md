@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+- `VerboseLog` 默认改为 false：落点计算细节、联机落点请求、陷阱挪动、每层不干预提示等都不再输出
+- 只保留加载信息与真正的错误（接管失败、异常）
+
 ## 0.2.0
 - 联机兼容（**未实测**）：接管 Together 的落点函数 `Util.PlaceBody_FindSpawnLocation`，仅在权威端生效
 - 联机时按 `MinSeparation`（默认 3 格）对玩家做水平错开
