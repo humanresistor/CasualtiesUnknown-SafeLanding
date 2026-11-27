@@ -15,7 +15,7 @@ namespace LayerGuard
     {
         public const string PluginGuid = "humanresistor.cu.safelanding";
         public const string PluginName = "Safe Landing";
-        public const string PluginVersion = "0.2.0";
+        public const string PluginVersion = "0.2.1";
 
         internal static ManualLogSource Log;
 
@@ -87,7 +87,7 @@ namespace LayerGuard
             Log = Logger;
 
             CfgEnabled = Config.Bind("General", "Enabled", true, "总开关 / Master switch");
-            CfgVerbose = Config.Bind("General", "VerboseLog", true, "每个候选点的连通格数、威胁都打印到日志 / Log every candidate");
+            CfgVerbose = Config.Bind("General", "VerboseLog", false, "每个候选点的连通格数、威胁都打印到日志 / Log every candidate");
             CfgSkipMultiplayer = Config.Bind("General", "SkipWhenMultiplayer", true, "检测到联机 mod 时整体跳过（联机落点由房主决定）/ Skip entirely when the multiplayer mod is loaded");
             CfgFallbackToLargest = Config.Bind("General", "FallbackToLargest", true, "所有候选都不合格时选连通最大的那个 / Use the largest space when nothing qualifies");
             CfgAutoTest = Config.Bind("Testing", "AutoTest", false, "自动开局并连续过 9 层，记录落点数据后退出（测试用，会禁用成就）/ Auto-start a run, walk 9 layers, dump a report and quit");
@@ -146,7 +146,7 @@ namespace LayerGuard
                         return;
                     }
                     if (Plugin.CfgSkipMultiplayer.Value)
-                        Plugin.Log.LogInfo("Safe Landing: 联机权威端，按房主视角计算安全落点");
+                        if (Plugin.CfgVerbose.Value) Plugin.Log.LogInfo("Safe Landing: 联机权威端，按房主视角计算安全落点");
                 }
                 if (__instance == null) return;
                 if (PlayerCamera.main == null || PlayerCamera.main.body != __instance) return;
@@ -235,7 +235,7 @@ namespace LayerGuard
         private static void Report(string line)
         {
             LastReport.Add(line);
-            Plugin.Log.LogInfo(line);
+            if (Plugin.CfgVerbose.Value) Plugin.Log.LogInfo(line);
         }
 
         private static void Execute(Body body)
@@ -246,7 +246,7 @@ namespace LayerGuard
             int depth = (int)w.biomeDepth;
             if (depth == 0 || depth >= 10)
             {
-                Plugin.Log.LogInfo($"Safe Landing: 第 {depth} 层（地表/上升层/结局）不干预落点");
+                if (Plugin.CfgVerbose.Value) Plugin.Log.LogInfo($"Safe Landing: 第 {depth} 层（地表/上升层/结局）不干预落点");
                 return;
             }
 
@@ -273,7 +273,7 @@ namespace LayerGuard
 
             if (candidates.Count == 0)
             {
-                Plugin.Log.LogWarning("Safe Landing: 没有找到任何候选落点，保持原版位置");
+                if (Plugin.CfgVerbose.Value) Plugin.Log.LogWarning("Safe Landing: 没有找到任何候选落点，保持原版位置");
                 return;
             }
 
@@ -291,12 +291,12 @@ namespace LayerGuard
                         .ThenBy(c => Mathf.Abs(c.offset))
                         .First();
                     LastReport.Add("!! 无安全候选，回退最大空间");
-                    Plugin.Log.LogWarning($"Safe Landing: 无安全候选，回退到最大空间 列{chosen.blockX}（{chosen.cells} 格）" +
+                    if (Plugin.CfgVerbose.Value) Plugin.Log.LogWarning($"Safe Landing: 无安全候选，回退到最大空间 列{chosen.blockX}（{chosen.cells} 格）" +
                                           (chosen.threats.Count > 0 ? " 威胁：" + string.Join("、", chosen.threats) : ""));
                 }
                 else
                 {
-                    Plugin.Log.LogWarning("Safe Landing: 无安全候选且 FallbackToLargest 关闭，保持原版位置");
+                    if (Plugin.CfgVerbose.Value) Plugin.Log.LogWarning("Safe Landing: 无安全候选且 FallbackToLargest 关闭，保持原版位置");
                     return;
                 }
             }
@@ -472,7 +472,7 @@ namespace LayerGuard
                 Plugin.Log.LogError("MoveMeleeTraps failed: " + e);
             }
 
-            if (moved > 0) Plugin.Log.LogInfo($"Safe Landing: 挪开了 {moved} 个近战陷阱");
+            if (moved > 0 && Plugin.CfgVerbose.Value) Plugin.Log.LogInfo($"Safe Landing: 挪开了 {moved} 个近战陷阱");
         }
 
         private static int Shift<T>(Vector2 spawn, float radius) where T : Component
