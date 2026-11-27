@@ -81,7 +81,7 @@ else { /* 第 10 层（上升层）从底部往上找 */ }
 | 键 | 默认 | 说明 |
 |---|---|---|
 | General / Enabled | true | 总开关 |
-| General / VerboseLog | true | 每个候选点的连通格数、威胁都打印到日志 |
+| General / VerboseLog | false | 每个候选点的连通格数、威胁、联机落点都打印到日志（排查用） |
 | General / SkipWhenMultiplayer | true | 联机时让位给房主的落点逻辑 |
 | General / FallbackToLargest | true | 全不合格时选连通最大的候选 |
 | Space / MinOpenCells | 400 | 连通空气格数阈值 |
