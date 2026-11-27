@@ -100,6 +100,12 @@ else { /* 第 10 层（上升层）从底部往上找 */ }
 | Multiplayer / MinSeparation | 3 | 联机时玩家之间的最小水平间距 |
 | Testing / AutoTest | false | 自动开局并连续过 9 层、写报告后退出（**会禁用成就**） |
 
+> **升级提示 / After upgrading**：BepInEx **不会覆盖已存在的配置值**（BepInEx does not overwrite existing config values）。
+> 旧 `cfg` 里保留的是你原来的设置；新版本若改了某些默认值（例如把日志默认关掉），
+> 需要手动改，或直接删掉 `cfg` 让插件按新默认值重新生成。
+> The old cfg keeps your previous values; if a new version changes a default (e.g. logging now off),
+> edit the cfg manually or delete it so the plugin regenerates it.
+
 ## 联机怎么工作
 
 ```
