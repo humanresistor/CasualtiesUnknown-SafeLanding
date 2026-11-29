@@ -180,6 +180,12 @@ Together 的落点流程是：服务端 `LateSpawnLocation` 算位置 → `SetBo
 
 ## English
 
+### Overview
+
+Landing on the next layer straight into a trap, sealed inside a concrete block, or digging your way out under spent-fuel radiation - familiar?
+The mod picks a nearby spot that is **actually standable**: no traps underfoot, no turret or sound cannon with line of sight to it, and in a cavity large enough that you do not get boxed in.
+It only keeps the landing point from being instantly lethal: creatures are not treated as threats, and nearby corridors are not guaranteed to be clear.
+
 A BepInEx 5 plugin for **Casualties: Unknown 1.0.2** that makes each layer transition land you in a
 **safe, reasonably large space** instead of wherever the vanilla scan happens to point.
 
