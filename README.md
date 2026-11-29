@@ -58,6 +58,14 @@ else { /* 第 10 层（上升层）从底部往上找 */ }
 但它自己的 `TopRowSpawn` 在极端情况下会走兜底分支，返回**世界顶部附近、没有地面**的坐标，
 然后让玩家自由落体 —— 这也是社区里"新层出生没地面"的由来。
 
+## 安装
+
+1. 游戏根目录装 **BepInEx 5.4.23.5 x64**（装完能看到 `winhttp.dll` 和 `BepInEx` 文件夹）
+2. 把 `SafeLanding.dll` 放进 `BepInEx/plugins/`
+3. 从 **Steam** 启动游戏
+
+更新 DLL 前请先退出游戏，否则文件被占用会复制失败。
+
 ## 本插件怎么改
 
 只在**落点这一个值**上做事，不挖地形、不给无敌、不删陷阱：
@@ -121,14 +129,6 @@ Together 算出落点（保留横向位 / 贴人 / 兜底，照它的来）
 
 只改返回的 `Vector2`，不自己传送、不自己发包。
 
-## 安装
-
-1. 游戏根目录装 **BepInEx 5.4.23.5 x64**（装完能看到 `winhttp.dll` 和 `BepInEx` 文件夹）
-2. 把 `SafeLanding.dll` 放进 `BepInEx/plugins/`
-3. 从 **Steam** 启动游戏
-
-更新 DLL 前请先退出游戏，否则文件被占用会复制失败。
-
 ## 构建（改代码才需要）
 
 需要 .NET SDK（本机用 8.0.400 验证）：
@@ -177,6 +177,10 @@ Together 的落点流程是：服务端 `LateSpawnLocation` 算位置 → `SetBo
 A BepInEx 5 plugin for **Casualties: Unknown 1.0.2** that makes each layer transition land you in a
 **safe, reasonably large space** instead of wherever the vanilla scan happens to point.
 
+### Install
+
+Install BepInEx 5.4.23.5 x64, drop `SafeLanding.dll` into `BepInEx/plugins/`, launch through Steam.
+
 ### Vanilla behaviour
 
 `Body.PlaceBody()` scans downward from the top of the world and drops the player just under the ceiling
@@ -215,10 +219,6 @@ is likewise untested.
 ### Configuration
 
 See the table above (`General` / `Space` / `Threats` / `Multiplayer` / `Testing` sections).
-
-### Install
-
-Install BepInEx 5.4.23.5 x64, drop `SafeLanding.dll` into `BepInEx/plugins/`, launch through Steam.
 
 ### Build (only if you change the code)
 
