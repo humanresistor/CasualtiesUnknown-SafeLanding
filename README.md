@@ -20,9 +20,10 @@
 
 > 过层落地立马踩到陷阱、被混凝土块围住、顶着废弃燃料的辐射挖洞离开……
 > 眼熟吗？
->
 > 像这样的死法，此刻正在灰星各处上演。
 > 下一个可能就是你。
+> 除非，你能做出人生中最重要的决定。
+> 加入…绝…啊，不对，是加载，Safe Landing！
 
 这个 mod 会自动在附近挑一个**真正能站人的落点**：脚下没有陷阱、附近没有能直接打到你的炮塔和音波炮、所在空腔足够大，不至于被高耐久方块困住。
 它只保证落点不会立马致命：生物类敌人没有排除，也不保证同一层的必经之路上没有炮塔，只保证落点没被炮塔锁定。
@@ -189,7 +190,18 @@ Together 的落点流程是：服务端 `LateSpawnLocation` 算位置 → `SetBo
 
 ### Overview
 
-Landing on the next layer straight into a trap, sealed inside a concrete block, or digging your way out under spent-fuel radiation - familiar?
+> Landing on the next layer straight into a trap, sealed inside a concrete block, digging your way out under spent-fuel radiation...
+>
+> Haha, look familiar?
+>
+> Scenes like these are happening all over the Grey Planet, right now.
+>
+> You could be next.
+>
+> Unless you make the most important decision of your life.
+>
+> Join... the... uh, no - **load**, Safe Landing!
+
 The mod picks a nearby spot that is **actually standable**: no traps underfoot, no turret or sound cannon with line of sight to it, and in a cavity large enough that you do not get boxed in.
 It only keeps the landing point from being instantly lethal: creatures are not treated as threats, and nearby corridors are not guaranteed to be clear.
 
