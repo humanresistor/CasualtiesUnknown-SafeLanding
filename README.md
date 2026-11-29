@@ -180,6 +180,8 @@ Together 的落点流程是：服务端 `LateSpawnLocation` 算位置 → `SetBo
 
 ## English
 
+> Casualties: Unknown BepInEx 5 plugin: **layer transitions pick a nearby spot that is actually standable** instead of the raw vanilla landing point.
+
 ### Overview
 
 Landing on the next layer straight into a trap, sealed inside a concrete block, or digging your way out under spent-fuel radiation - familiar?
